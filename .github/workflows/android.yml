@@ -22,10 +22,10 @@ jobs:
     - name: Provide dummy keys
       run: |
         mkdir -p ~/.gradle
-        cat > ~/.gradle/gradle.properties <<EOF
-        API_CLIENT_ID=dummy_id
-        API_CLIENT_SECRET=dummy_secret
-        FABRIC_KEY=dummy_fabric
+        cat > ~/.gradle/gradle.properties <<'EOF'
+        API_CLIENT_ID="dummy_id"
+        API_CLIENT_SECRET="dummy_secret"
+        FABRIC_KEY="dummy_fabric"
         EOF
 
     - name: Grant execute permission for gradlew
