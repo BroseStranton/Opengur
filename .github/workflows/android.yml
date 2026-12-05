@@ -1,0 +1,41 @@
+name: Android CI
+
+on:
+  push:
+    branches: [ "master" ]
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: set up JDK 8
+      uses: actions/setup-java@v4
+      with:
+        java-version: '8'
+        distribution: 'temurin'
+        cache: gradle
+
+    - name: Provide dummy keys
+      run: |
+        mkdir -p ~/.gradle
+        cat > ~/.gradle/gradle.properties <<EOF
+        API_CLIENT_ID=dummy_id
+        API_CLIENT_SECRET=dummy_secret
+        FABRIC_KEY=dummy_fabric
+        EOF
+
+    - name: Grant execute permission for gradlew
+      run: chmod +x gradlew
+
+    - name: Build APK
+      run: ./gradlew assembleF_droidDebug --stacktrace
+
+    - name: Upload APK
+      uses: actions/upload-artifact@v4
+      with:
+        name: opengur-debug-apk
+        path: app/build/outputs/apk/f_droid/debug/*.apk
